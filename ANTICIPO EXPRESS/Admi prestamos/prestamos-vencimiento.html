@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de Préstamos - Vencimiento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">AP</div>
+            <div class="brand-text">Prestamos APP</div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link active" href="index.html">Gestión de Préstamos</a>
+            <a class="nav-link" href="nuevo-prestamo.html">Registrar Nuevo</a>
+        </nav>
+        <button class="logout">Cerrar Sesión</button>
+    </aside>
+
+    <div class="main">
+        <header class="header">
+            <h1>Panel de Préstamos</h1>
+            <div class="user">
+                <span>¡Hola, Administrador de Préstamos!</span>
+                <div class="avatar">AP</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="stats">
+                <div class="stat card">
+                    <div class="label">Préstamos Activos</div>
+                    <div class="value">4</div>
+                </div>
+                <div class="stat card">
+                    <div class="label">Próximo Vencimiento</div>
+                    <div class="value">1</div>
+                </div>
+                <div class="stat card">
+                    <div class="label">Monto Total Pendiente</div>
+                    <div class="value">$5.700,50</div>
+                </div>
+            </section>
+
+            <section class="loans">
+                <div class="loans-header">
+                    <h2>Listado de Préstamos (Pronto Vencimiento)</h2>
+                    
+                    <select onchange="window.location.href=this.value;">
+                        <option value="index.html">Filtrar por estado (Todos)</option>
+                        <option value="prestamos-activos.html">Activo</option>
+                        <option value="prestamos-vencimiento.html" selected>Pronto Vencimiento</option>
+                        <option value="prestamos-saldados.html">Saldado</option>
+                    </select>
+                </div>
+
+                <div class="table-card">
+                    <table class="loans-table">
+                        <thead>
+                            <tr>
+                                <th>ID Préstamo</th>
+                                <th>Cliente</th>
+                                <th>Monto</th>
+                                <th>Cuotas Restantes</th>
+                                <th>Fecha de próximo pago</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>L-002</td>
+                                <td>Juan Carlos López</td>
+                                <td>$550,50</td>
+                                <td>1</td>
+                                <td>2025-10-22</td>
+                                <td><span class="badge warning">Pronto Vencimiento</span></td>
+                                <td><a class="link" href="#">Registrar Pago</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

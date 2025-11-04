@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar Nuevo Préstamo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">AP</div>
+            <div class="brand-text">Prestamos APP</div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="index.html">Gestión de Préstamos</a>
+            <a class="nav-link active" href="nuevo-prestamo.html">Registrar Nuevo</a>
+        </nav>
+        <button class="logout">Cerrar Sesión</button>
+    </aside>
+
+    <div class="main">
+        <header class="header">
+            <h1>Registro de Nuevo Préstamo</h1>
+            <div class="user">
+                <span>¡Hola, Administrador de Préstamos!</span>
+                <div class="avatar">AP</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="form-panels">
+                
+                <div class="panel-form">
+                    <h3>Datos del Préstamo</h3>
+                    <p>Introduce la información necesaria para el nuevo crédito.</p>
+
+                    <form action="index.html" method="get" class="form-group-grid">
+                        <div class="fila">
+                            <input type="text" placeholder="Nombre del Cliente" required>
+                            <input type="number" placeholder="Monto Solicitado ($)" required>
+                        </div>
+                        <div class="fila">
+                            <input type="number" placeholder="Número de Cuotas" required>
+                            <select required>
+                                <option value="" disabled selected>Frecuencia de Pago</option>
+                                <option>Mensual</option>
+                                <option>Quincenal</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary-form">Registrar Préstamo</button>
+                    </form>
+
+                    <div class="notes-section">
+                        <h4>Términos y Observaciones</h4>
+                        <p>Detalla las condiciones específicas y cualquier nota importante.</p>
+                        <textarea placeholder="Observaciones o Notas de Crédito"></textarea>
+                        <button type="button" class="btn-secondary-form">Generar Calendario de Pagos</button>
+                    </div>
+
+                </div>
+                
+                <div class="panel-side">
+                    <h3>Verificación del Cliente</h3>
+                    <p>Busca al cliente para revisar su historial de crédito.</p>
+                    <input type="text" placeholder="Buscar Cliente por DNI/ID">
+                    <button type="button" class="btn-side-action">Cargar Historial</button>
+                    
+                    <ul class="client-info-list">
+                        <li>Límite de Crédito: <span class="highlight-value">$5,000</span></li>
+                        <li>Deuda Actual: <span class="danger-value">$1,250</span></li>
+                        <li>Historial: <span class="highlight-value">Excelente</span></li>
+                        <li>Préstamos Saldados: <span>4</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

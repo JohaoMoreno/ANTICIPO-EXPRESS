@@ -1,0 +1,371 @@
+/* === CSS ADAPTADO PARA PANEL DE VENDEDOR === */
+
+/*margenes y paddings para todos los elementos*/
+*{
+    margin: 0; /*elimina margenes predeterminados*/
+    padding: 0; /*elimina relleno predeterminado*/
+    box-sizing: border-box; /*hace que los tamaños incluyan bordes y padding*/
+    font-family: "Inter", sans-serif; /* Usamos 'Inter' como en tu HTML original */
+}
+
+/*fondo general*/
+body{
+    display: flex; /*coloca la barra lateral y el contenido en la misma fila*/
+    min-height: 100vh; /*asegura que ocupe toda la altura de la pantalla*/
+    background: linear-gradient(135deg, #0b1d3a, #13294b, #1b3a60 ); /*color de fondo*/
+    color: #fff; /*color de texto blanco*/
+}
+
+/*barra de navegacion (anteriormente .barra-lateral)*/
+.sidebar{
+    width: 240px; /*ancho fijo de la barra lateral*/
+    background-color: #1e293b; /*color de fondo oscuro*/
+    display: flex; /*organiza los elementos verticalmente*/
+    flex-direction: column; /*coloca los elementos en columna*/
+    padding: 20px; /*espacio interno*/
+    /* Usaremos el CSS plano para la estructura, y las clases de color de Tailwind las mantengo en el HTML para evitar reescribirlas todas. */
+    border-radius: 0 20px 20px 0; /*bordes redondeados en la esquina derecha*/
+    position: sticky; /* Fija el sidebar en la navegación por HTML */
+    top: 0;
+    height: 100vh;
+}
+
+/*logo (Clases .brand, .brand-icon, .brand-text)*/
+.brand{
+    display: flex;
+    align-items: center;
+    color: #ffffff; /*color blanco*/
+    font-size: 1.2em; /*tamaño de fuente*/
+    margin-bottom: 30px; /*espacio debajo del logo*/
+    font-weight: 600;
+    gap: 10px;
+}
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #a855f7; /* Color morado para el icono */
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+.brand-text {
+    flex-grow: 1;
+}
+
+/*menu lateral (Clases .nav, .nav-link)*/
+.nav{
+    list-style: none; /*elimina los puntos de la lista*/
+    flex-grow: 1; /* Permite que el nav ocupe espacio para empujar el logout hacia abajo */
+}
+
+/*enlaces del menu*/
+.nav-link{
+    display: flex; /* Uso flex para el ícono y el texto */
+    align-items: center;
+    gap: 8px; /* Espacio entre ícono y texto */
+    text-decoration: none; /*elimina el subrayado*/
+    color: #cbd5e1; /*color gris claro*/
+    padding: 10px 15px; /*espacio interno*/
+    border-radius: 10px; /*bordes redondeados*/
+    transition: 0.3s; /*transicion suave*/
+    margin: 12px 0; /*espacio entre elementos*/
+}
+
+/*efecto cuando pasa el mause sobre los enlaces y clase activa*/
+.nav-link:hover{
+    background-color: #334155; /*fondo mas claro*/
+    color: #ffffff; /*color blanco*/
+    font-weight: bold; /*texto en negrita*/
+}
+.nav-link.active{
+    background-color: #3b82f6; /* Fondo azul para el activo */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+
+/*cerrar sesion*/
+.logout{
+    width: 100%;
+    background-color: #ef4444; /*fondo rojo*/
+    border: none; /*sin borde*/
+    color: #ffffff; /*texto blanco*/
+    padding: 12px 0; /*altura del boton*/
+    border-radius: 10px; /*bordes redondeados*/
+    font-weight: bold; /*texto en negrita*/
+    cursor: pointer; /*cambia el cursor al pasar por encima*/
+    transition: 0.3s; /*transicion suave*/
+    margin-top: 40px; /*espacio*/
+    font-size: 1em;
+}
+
+/*efecto al pasar el mause sobre el boton de cerrar sesion*/
+.logout:hover{
+    background-color: #dc2626; /*fondo rojo mas oscuro*/
+}
+
+/*contenido principal (.main reemplaza .contenido)*/
+.main-container{
+    flex: 1; /*ocupado todo el espacio libre al lado de la barra*/
+    display: flex; /* Para el header y el main content */
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/*header superior (.header reemplaza .encabezado)*/
+.header{
+    display: flex; /*coloca el titulo y el usuario en la misma fila*/
+    justify-content: space-between; /*espacio entre el titulo y el usuario*/
+    align-items: center; /*centrar verticalmente*/
+    padding: 10px 25px; /*espacio interno*/
+    background: linear-gradient(to right, #1a2435, #0f172a); /*fondo degradado*/
+    margin-bottom: 30px; /*espacio debajo del encabezado (reducido para mejor layout)*/
+
+    /* linea inferior con degradado */
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(to right, #a855f7, #3b82f6);
+    border-image-slice: 1;
+}
+
+/*titulo del panel*/
+.header h1{
+    font-size: 1.8em; /*tamaño grande*/
+    font-weight: 700; /*texto en negrita*/
+    color: #f9fafb; /* Texto blanco */
+}
+
+/*contenedor de usuario (.user reemplaza .usuario)*/
+.user{
+    display: flex; 
+    align-items: center;
+    gap: 10px; /*esapcio entre texto y avatar*/
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/*texto hola administrador*/
+.user span{ /* El span contiene el texto de saludo */
+    font-size: 1em; /*tamaño normal*/
+    color: #cbd5e1; /*color gris claro*/
+}
+
+/* avatar circular del administrador*/
+.avatar{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #c084fc;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    box-shadow: 0 0 8px rgb(160, 120, 255, 0.4);
+}
+
+/* Contenido de cada módulo */
+.main-content {
+    padding: 0 30px 30px 30px;
+}
+
+.module-title {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #a855f7; /* Color morado para el título del módulo */
+}
+
+/* Estilo general para contenedores de tarjetas */
+.card {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+}
+
+/* Estilo para los títulos de las secciones dentro de las tarjetas */
+.card h3 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+}
+
+/* Estilo para inputs y selects */
+.form-input, .form-select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    color: #0f172a;
+    font-size: 1em;
+}
+.form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Estilos de tabla (adaptado de Tailwind a CSS plano) */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background-color: #f1f5f9;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9em;
+}
+
+.data-table th {
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Botones genéricos */
+.btn-primary {
+    background-color: #3b82f6; /* Azul */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.btn-sales {
+    background-color: #f59e0b; /* Amarillo/Ámbar */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+}
+.btn-sales:hover {
+    background-color: #d97706;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background-color: #ef4444; /* Rojo */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none;
+}
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+/* Estilos de resumen de total */
+.summary-box {
+    padding: 15px;
+    background-color: #fffbeb; /* Amarillo claro para ventas */
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+}
+.summary-box .total {
+    font-size: 2em;
+    font-weight: 800;
+    color: #b45309;
+}
+
+/* Utilidades para los mockups */
+.grid-2-3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+.grid-cols-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.table-scroll {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+.text-success { color: #10b981; }
+.text-warning { color: #f97316; }
+.text-danger { color: #ef4444; }
+.bg-red-light { background-color: #fee2e2; }
+.text-red-dark { color: #b91c1c; }
+
+
+/* --- Media Queries (Adaptación Responsiva) --- */
+
+/* Sidebar se oculta en pantallas pequeñas */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1000;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main-container {
+        padding-left: 0;
+    }
+    .header {
+        /* Para que el botón de toggle se vea bien */
+        padding: 10px 15px;
+    }
+    .header h1 {
+        font-size: 1.5em;
+    }
+    .grid-2-3 {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr); /* Dos columnas en móvil para filtros */
+    }
+}

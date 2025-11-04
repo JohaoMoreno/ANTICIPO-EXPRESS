@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Venta / POS - VENDEDOR</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="nueva_venta.html" class="brand">
+            <div class="brand-icon">VE</div>
+            <span class="brand-text">VENDEDOR</span>
+        </a>
+
+        <nav class="nav">
+            <a href="nueva_venta.html" class="nav-link active">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.333-2 3.333-2 4.667 0 1.333 2 1.333 6 0 8-1.334 2-3.334 2-4.667 0-1.333-2-1.333-6 0-8zM12 8V5m0 3v2m0 14c-6.627 0-12-5.373-12-12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12z"></path></svg>
+                <span>Nueva Venta / POS</span>
+            </a>
+            <a href="consulta_productos.html" class="nav-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m4 4v10m8-10v10"></path></svg>
+                <span>Consulta de Productos</span>
+            </a>
+            <a href="revision_deudas.html" class="nav-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2-4h10a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zM9 18v-1M12 18v-1M15 18v-1"></path></svg>
+                <span>Revisión de Deudas</span>
+            </a>
+        </nav>
+
+        <button class="logout">Cerrar Sesión</button>
+    </aside>
+
+    <div class="main-container">
+        <header class="header">
+            <h1 id="page-title">Nueva Venta / POS</h1>
+            <div class="user">
+                <span>¡Hola, Vendedor!</span>
+                <div class="avatar">VE</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h2 class="module-title">Registro de Nueva Venta</h2>
+
+            <div class="grid-2-3">
+                <div class="card">
+                    <h3>Selección de Productos</h3>
+                    <input type="text" placeholder="Buscar producto por código, nombre o marca..." class="form-input">
+
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th class="text-center">Stock</th>
+                                    <th class="text-center">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">Refrigeradora Smart X1</td>
+                                    <td>$ 1,500,000</td>
+                                    <td class="text-center text-success">15</td>
+                                    <td class="text-center"><button class="btn-primary" style="padding: 5px 10px; font-size: 0.8em; background-color: #3b82f6;">Añadir</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Lavadora Automática 12Kg</td>
+                                    <td>$ 850,000</td>
+                                    <td class="text-center text-warning">4</td>
+                                    <td class="text-center"><button class="btn-primary" style="padding: 5px 10px; font-size: 0.8em; background-color: #3b82f6;">Añadir</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Televisor LED 50"</td>
+                                    <td>$ 1,000,000</td>
+                                    <td class="text-center text-danger">2</td>
+                                    <td class="text-center"><button class="btn-primary" style="padding: 5px 10px; font-size: 0.8em; background-color: #3b82f6;">Añadir</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 25px;">Cesta de Compra (Carrito)</h3>
+                    <div class="p-3 border-light rounded-lg bg-light-gray" style="padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; background-color: #f8fafc; font-size: 0.9em;">
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Refrigeradora Smart X1 (x1)</span>
+                                <span style="font-weight: bold;">$ 1,500,000</span>
+                            </li>
+                            <li style="display: flex; justify-content: space-between;">
+                                <span>Lavadora Automática 12Kg (x1)</span>
+                                <span style="font-weight: bold;">$ 850,000</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Detalle de la Transacción</h3>
+
+                    <label style="display: block; font-size: 0.9em; font-weight: 500; color: #475569; margin-bottom: 5px;">Cliente:</label>
+                    <select class="form-select">
+                        <option>Seleccionar Cliente Existente</option>
+                        <option>Juan Pérez (ID: 101)</option>
+                        <option>Nuevo Cliente</option>
+                    </select>
+                    <button class="btn-primary" style="background-color: #4f46e5; margin-bottom: 20px; font-size: 0.8em; padding: 8px 15px;">Ver Deuda del Cliente</button>
+
+                    <div class="summary-box">
+                        <div style="display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 5px;">
+                            <span>SUBTOTAL:</span>
+                            <span>$ 2,350,000 COP</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-top: 2px solid #fcd34d; padding-top: 10px;">
+                            <span class="text-xl font-bold" style="font-size: 1.2em; font-weight: 700;">TOTAL:</span>
+                            <span class="total">$ 2,350,000 COP</span>
+                        </div>
+                    </div>
+
+                    <label style="display: block; font-size: 0.9em; font-weight: 500; color: #475569; margin-top: 20px; margin-bottom: 5px;">Método de Pago:</label>
+                    <select id="payment-method" class="form-select">
+                        <option value="contado">Contado (Efectivo/Tarjeta)</option>
+                        <option value="fiado">Venta Fiada (Crédito)</option>
+                    </select>
+
+                    <button class="btn-sales">
+                        <svg width="24" height="24" style="display: inline; vertical-align: middle; margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.007 12.007 0 002.944 12c.045 4.106 1.134 7.97 3.04 8.618a11.955 11.955 0 018.618 3.04A12.007 12.007 0 0012 21.056c-4.106-.045-7.97-1.134-8.618-3.04A11.955 11.955 0 012.944 12c-.045-4.106 1.134-7.97 3.04-8.618z"></path></svg>
+                        REGISTRAR VENTA
+                    </button>
+
+                    <p style="margin-top: 15px; text-align: center; font-size: 0.85em; color: #64748b;">Nota: Si es Venta Fiada, el cajero deberá gestionar el pago después.</p>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

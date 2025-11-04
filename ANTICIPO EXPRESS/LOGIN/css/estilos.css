@@ -1,0 +1,191 @@
+/*margenes y paddings para todos los elementos*/
+*{
+    margin: 0; /*elimina margenes predeterminados*/
+    padding: 0; /*elimina relleno predeterminado*/
+    box-sizing: border-box; /*hace que los tamaños incluyan bordes y padding*/
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /*fuente de letra moderna*/
+}
+
+/*fondo general*/
+body{
+    background: linear-gradient(135deg, #0b1d3a, #13294b, #1b3a60 ); /*color de fondo*/
+    min-height: 100vh; /*asegura que ocupe toda la altura de la pantalla*/
+    display: flex; /*centramos el contenido*/
+    flex-direction: column; /*organiza los elementos en columna*/
+    align-items: center; /*centra horizontalmente*/
+}
+
+/*barra de navegacion*/
+nav{
+    display: flex; /* organiza los elementos*/
+    justify-content: center; /*centra los elementos*/
+    align-items: center; /*centra verticalmente*/
+    padding: 10px 0; /*espacio arriba y abajo*/
+    width: 100%; /*ocupa todo el ancho*/
+    
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /*sombra para profundidad*/
+    position: sticky; /*mantiene fija la barra al hacer scroll*/
+    top: 0; /*se pega a la parte superior*/
+    z-index: 10; /*asegura que esté por encima de otros elementos*/
+    backdrop-filter: blur(8px); /*efecto de desenfoque*/
+}
+
+/*los enlaces dentro del nav*/
+nav ul{
+    background-color: #d9d9d9; /*fondo gris claro*/
+    border-radius: 50px; /*bordes redondeados*/
+    padding: 5px, 15px; /*espacio interno*/
+    margin: 0; /*elimina margenes*/
+    gap: 15px; /*espacio entre los enlaces*/
+    display: flex; /*organiza los elementos en fila*/
+    justify-content: center; /*centra los elementos*/
+    list-style: none; /*elimina los puntos de la lista*/
+}
+
+/*cada elemento de los enlaces*/
+nav ul li{
+    margin: 0 20px; /*espacio entre los enlaces*/
+}
+
+/*estilo de los enlaces*/
+nav ul li a{
+    display: block; /*hace que el enlace ocupe todo el espacio del li*/
+    padding: 15px 10px; /*espaciado interno*/
+    color: #ffffff; /*color del texto*/
+    text-decoration: none; /*elimina el subrayado*/
+    font-weight: 500; /*texto en negrita*/
+    transition: 0.3s ease; /*transicion suave al cambiar color*/
+    border-radius: 50px; /*bordes redondeados*/
+}
+
+/*efecto al pasar el mouse sobre los enlaces*/
+nav ul li a:hover{
+    background-color: #ffd84dad;/*color amarillo al pasar el mouse*/
+
+}
+
+/*enlace activo pagina actual*/
+nav ul li a.activo{
+    background-color: #f4f4f4; /*fondo blanco*/
+    color: #0b1d3a; /*texto oscuro*/
+    border-radius: 20px; /*bordes redondeados*/
+    padding: 10px 18px; /*ajusta espacio interior*/
+    font-weight: bold; /*texto en negrita*/
+    transition: 0.3s ease; /*transicion suave*/
+}
+
+/*contenedor principal*/
+.contenedor{
+    display: flex; /*organiza los elementos del contenedor*/
+    align-items: center; /*centra horizontalmente*/
+    justify-content: center; /*centra verticalmente*/
+    height: calc(100vh - 80px); /*altura completa menos la barra de navegacion*/
+    gap: 40px; /*espacio entre el avatar y el formulario*/
+}
+
+/*imagen avatar solo en inicio*/
+.avatar{
+    width: 380px; /*ancho de la imagen*/
+    height: auto; /*alto de la imagen*/
+    margin-right: 60px; /*espacio debajo de la imagen*/
+    border: none; /*sin bordes*/
+    object-fit: contain; /*asegura que la imagen mantenga su proporción*/
+    display: block; /*elimina espacio debajo de la imagen*/
+}
+
+/*formularios*/
+.formulario{
+    background-color: rgb(12, 25, 50, 0.95); /*fondo semitransparente*/
+    padding: 40px; /*espacio interno*/
+    border-radius: 12px; /*bordes redondeados*/
+    width: 90%; /*ancho del formulario*/
+    max-width: 400px; /*ancho maximo*/
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /*sombra para profundidad*/
+    text-align: center; /*centra el texto*/
+}
+
+/*titulos de los formularios*/
+.formulario h2{
+    color: #ffffff; /*color del texto*/
+    margin-bottom: 10px; /*espacio debajo del titulo*/
+}
+
+/*texto descriptivo debajo de los formularios*/
+.formulario p{
+    color: #d0d3d9; /*color gris claro*/
+    margin-bottom: 25px; /*espacio debajo del texto*/
+}
+
+/*campos formulario*/
+/*estilo de lso label*/
+label{
+    display: block; /*hace que el label ocupe toda la linea*/
+    text-align: left; /*alineacion a la izquierda*/
+    margin-bottom: 5px; /*espacio debajo del label*/
+    color: #e2e6f0; /*color del texto*/
+    font-size: 14px; /*tamaño de letra*/
+}
+
+/*estilo de los inputs*/
+input[type="text"],
+input[type="password"],
+input[type="email"]{
+    width: 100%; /*ocupa todo el ancho del formulario*/
+    padding: 10px; /*espacio interno*/
+    margin-bottom: 20px; /*espacio debajo del input*/
+    border: 1px solid #2f3e5d; /*bordes suaves*/
+    border-radius: 6px; /*bordes redondeados*/
+    font-size: 14px; /*tamaño de letra*/
+    background-color: #fdfaf6; /*fondo oscuro*/
+    color: #0b1d3a; /*color del texto*/
+    transition: o.3s ease; /*suaviza efectos*/
+}
+
+/*efecto al hacer clic en los inputs*/
+input:focus{
+    border-color: #f4c542; /*cambia el color del borde*/
+    outline: none; /*elimina el contorno azul del navegador*/
+    box-shadow: 0 0 8px rgba(244, 197, 66, 0.4); /*sombra dorada*/
+}
+
+/*boton*/
+.btn{
+    background-color: #f4c542; /*color de fondo amarillo*/
+    color: #0b1d3a; /*color del texto oscuro*/
+    border: none; /*sin bordes*/
+    padding: 12px; /*espacio interno*/
+    width: 100%; /*ocupa todo el ancho del formulario*/
+    border-radius: 6px; /*bordes redondeados*/
+    font-size: 16px; /*tamaño de letra*/
+    cursor:pointer; /*cambia el cursor al pasar sobre el boton*/
+    font-weight: bold; /*texto en negrita*/
+    transition: 0.3s ease; /*suaviza efectos*/
+}
+
+/*efecto al pasar el mouse sobre el boton*/
+.btn:hover{
+    background-color: #d9ab32; /*color de fondo mas oscuro*/
+}
+
+/*enlaces debajo del formulario*/
+.link{
+    display: block; /*ocupa toda la linea*/
+    text-align: center; /*alinea al centro*/
+    color: #f4c542; /*color amarillo*/
+    font-size: 14px; /*tamaño de letra*/
+    margin-bottom: 20px; /*espacio debajo del enlace*/
+    text-decoration: none; /*elimina el subrayado*/
+}
+
+link:hover{
+    text-decoration: underline; /*subraya al pasar el mouse*/
+}
+
+@media (max-width: 480px){
+    nav ul{
+        flex-wrap: wrap; /*permite que los enlaces se ajusten en varias lineas*/
+    }
+    .formulario{
+        padding: 25px; /*reduce el padding en pantallas pequeñas*/
+    }
+}

@@ -1,0 +1,547 @@
+/* === CSS ADAPTADO PARA HTML DE PANEL DE PRÉSTAMOS === */
+
+/*margenes y paddings para todos los elementos*/
+*{
+    margin: 0; /*elimina margenes predeterminados*/
+    padding: 0; /*elimina relleno predeterminado*/
+    box-sizing: border-box; /*hace que los tamaños incluyan bordes y padding*/
+    font-family: "poppins", sans-serif; /*fuente de letra moderna*/
+}
+
+/*fondo general*/
+body{
+    display: flex; /*coloca la barra lateral y el contenido en la misma fila*/
+    min-height: 100vh; /*asegura que ocupe toda la altura de la pantalla*/
+    background: linear-gradient(135deg, #0b1d3a, #13294b, #1b3a60 ); /*color de fondo*/
+    color: #fff; /*color de texto blanco*/
+}
+
+/*barra de navegacion (anteriormente .barra-lateral)*/
+.sidebar{
+    width: 240px; /*ancho fijo de la barra lateral*/
+    background-color: #1e293b; /*color de fondo oscuro*/
+    display: flex; /*organiza los elementos verticalmente*/
+    flex-direction: column; /*coloca los elementos en columna*/
+    padding: 20px; /*espacio interno*/
+    border-radius: 0 20px 20px 0; /*bordes redondeados en la esquina derecha*/
+}
+
+/*logo (Clases .brand, .brand-icon, .brand-text)*/
+.brand{
+    display: flex;
+    align-items: center;
+    color: #ffffff; /*color blanco*/
+    font-size: 1.2em; /*tamaño de fuente*/
+    margin-bottom: 30px; /*espacio debajo del logo*/
+    font-weight: 600;
+    gap: 10px;
+}
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #a855f7; /* Color morado para el icono */
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+.brand-text {
+    flex-grow: 1;
+}
+
+/*menu lateral (Clases .nav, .nav-link)*/
+.nav{
+    list-style: none; /*elimina los puntos de la lista*/
+    flex-grow: 1; /* Permite que el nav ocupe espacio para empujar el logout hacia abajo */
+}
+
+/*enlaces del menu*/
+.nav-link{
+    display: block; /*hace que el enlace ocupe todo el ancho*/
+    text-decoration: none; /*elimina el subrayado*/
+    color: #cbd5e1; /*color gris claro*/
+    padding: 10px 15px; /*espacio interno*/
+    border-radius: 10px; /*bordes redondeados*/
+    transition: 0.3s; /*transicion suave*/
+    margin: 12px 0; /*espacio entre elementos*/
+}
+
+/*efecto cuando pasa el mause sobre los enlaces y clase activa*/
+.nav-link:hover{
+    background-color: #334155; /*fondo mas claro*/
+    color: #ffffff; /*color blanco*/
+    font-weight: bold; /*texto en negrita*/
+}
+.nav-link.active{
+    background-color: #3b82f6; /* Fondo azul para el activo */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+
+/*cerrar sesion*/
+.logout{
+    width: 100%;
+    background-color: #ef4444; /*fondo rojo*/
+    border: none; /*sin borde*/
+    color: #ffffff; /*texto blanco*/
+    padding: 12px 0; /*altura del boton*/
+    border-radius: 10px; /*bordes redondeados*/
+    font-weight: bold; /*texto en negrita*/
+    cursor: pointer; /*cambia el cursor al pasar por encima*/
+    transition: 0.3s; /*transicion suave*/
+    margin-top: 40px; /*espacio*/
+    font-family: "poppins", sans-serif;
+    font-size: 1em;
+}
+
+/*efecto al pasar el mause sobre el boton de cerrar sesion*/
+.logout:hover{
+    background-color: #dc2626; /*fondo rojo mas oscuro*/
+}
+
+/*contenido principal (.main reemplaza .contenido)*/
+.main{
+    flex: 1; /*ocupado todo el espacio libre al lado de la barra*/
+    padding: 30px; /*espacio interno*/
+    overflow-y: auto;
+}
+
+/*titulo y saludo (.header reemplaza .encabezado)*/
+.header{
+    display: flex; /*coloca el titulo y el usuario en la misma fila*/
+    justify-content: space-between; /*espacio entre el titulo y el usuario*/
+    align-items: center; /*centrar verticalmente*/
+    padding: 10px 25px; /*espacio interno*/
+    background: linear-gradient(to right, #1a2435, #0f172a); /*fondo degradado*/
+    margin-bottom: 50px; /*espacio debajo del encabezado*/
+
+    /* linea inferior con degradado */
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(to right, #a855f7, #3b82f6);
+    border-image-slice: 1;
+}
+
+/*titulo del panel*/
+.header h1{
+    font-size: 1.8em; /*tamaño grande*/
+    font-weight: 700; /*texto en negrita*/
+}
+
+/*contenedor de usuario (.user reemplaza .usuario)*/
+.user{
+    display: flex; 
+    align-items: center;
+    gap: 10px; /*esapcio entre texto y avatar*/
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/*texto hola administrador*/
+.user span{ /* El span contiene el texto de saludo */
+    font-size: 1em; /*tamaño normal*/
+    color: #cbd5e1; /*color gris claro*/
+}
+
+/* avatar circular del administrador*/
+.avatar{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #c084fc;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    box-shadow: 0 0 8px rgb(160, 120, 255, 0.4);
+}
+
+/* === SECCIÓN DE ESTADÍSTICAS (anteriormente .tarjetas-superiores) === */
+
+/*tarjeta superior (.stats reemplaza .tarjetas-superiores)*/
+.stats{
+    display: grid;/*usa cuadriculas*/
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /*columnas adaptables*/
+    gap: 20px; /*espacio entre tarjetas*/
+    margin-bottom: 25px; /*espacio debajo de las tarjetas*/
+}
+
+/*estilo general de las tarjetas (.stat y .card reemplazan .tarjeta)*/
+.stat.card{
+    background-color: #ffffff; /*fondo blanco*/
+    color: #0f172a; /*texto oscuro*/
+    border-radius: 15px; /*bordes redondeados*/
+    padding: 20px; /*espacio interno*/
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /*sombra suave*/
+    transition: transform 0.3s; /*transicion suave al pasar el mause*/
+    
+    /* Borde lateral para diferenciar las estadísticas */
+    border-left: 6px solid #a855f7; /* Morado por defecto */
+}
+
+/* Efectos de borde según el tipo de stat (simulando .tarjeta.total, .tarjeta.deuda, etc.) */
+.stats > .stat.card:nth-child(1) { border-left-color: #3b82f6; } /* Azul */
+.stats > .stat.card:nth-child(2) { border-left-color: #f97316; } /* Naranja/Advertencia */
+.stats > .stat.card:nth-child(3) { border-left-color: #10b981; } /* Verde/Total */
+
+
+/*efecto al pasar el mause sobre las tarjetas*/
+.stat.card:hover{
+    transform: translateY(-5px); /*mueve levemente hacia arriba*/
+}
+
+/*titulo de las tarjetas (.label reemplaza .tarjeta h3)*/
+.stat .label{
+    font-size: 1em; /*tamaño mediano*/
+    color: #1e293b; /*color oscuro*/
+}
+
+/*numero principal (.value reemplaza .tarjeta h2)*/
+.stat .value{
+    font-size: 1.8em; /*tamaño grande*/
+    margin: 10px 0; /*espacio arriba y abajo*/
+    font-weight: 700;
+}
+
+
+/* === SECCIÓN DE PRÉSTAMOS (TABLE) === */
+
+.loans-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.loans-header h2 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #ffffff; /* Color de texto para el título */
+}
+
+/* Estilo para el select de filtro */
+.loans-header select {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #1e293b; /* Fondo oscuro para el select */
+    color: #ffffff; /* Texto blanco en el select */
+}
+
+
+/* Tarjeta contenedora de la tabla */
+.table-card {
+    background-color: white; /* fondo blanco */
+    border-radius: 12px; /* bordes redondeados */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08); /* sombra suave */
+    padding: 1.5rem; /* espacio interno */
+    color: #1e293b; /* color de texto oscuro */
+    overflow-x: auto; /* Para tablas en móviles */
+}
+
+/* ==== TABLA (anteriormente .tabla-clientes) ==== */
+.loans-table { 
+    width: 100%; /* ocupa todo el ancho del contenedor */
+    border-collapse: collapse;  /* elimina espacios entre celdas */
+    font-size: 0.95rem; /* tamaño de fuente */
+}
+
+.loans-table thead {
+    background-color: #f9fafb; /* fondo gris claro */
+    text-align: left; /* alinea el texto a la izquierda */
+}
+
+.loans-table th {
+    padding: 0.75rem; /* espacio interno */
+    color: #6b7280; /* color gris */
+    font-weight: 600; /* texto en negrita */
+    border-bottom: 1px solid #e5e7eb; /* linea inferior */
+}
+
+.loans-table td {
+    padding: 0.75rem; /* espacio interno */
+    border-bottom: 1px solid #f1f5f9; /* linea inferior */
+}
+
+.loans-table tr:hover {
+    background-color: #f9fafb; /* fondo gris claro al pasar el mouse */
+}
+
+/* --- Badges de Estado (Renombradas de .status-badge) --- */
+.badge {
+    padding: 4px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge.active { background-color: #dbeafe; color: #1e40af; } /* Azul - Activo */
+.badge.warning { background-color: #fef3c7; color: #92400e; } /* Amarillo - Pronto Vencimiento */
+.badge.success { background-color: #d1fae5; color: #065f46; } /* Verde - Saldado */
+
+/* ==== ACCIONES (link) ==== */
+.link { /* Reemplaza a .editar para la acción "Registrar Pago" */
+    color: #3b82f6; /* texto editar color azul */
+    text-decoration: none; /* sin subrayado */
+    font-weight: 500; /* peso de fuente medio */
+    margin-right: 8px; /* espacio a la derecha */
+}
+
+.link:hover {
+    text-decoration: underline; /* subrayado al pasar el mouse */
+}
+
+.muted { /* Para el estado "Completado" en acciones */
+    color: #9ca3af; /* texto gris */
+    font-weight: 500;
+}
+
+
+/* ---------------------------------------------------------------- */
+/* === ESTILOS PARA FORMULARIO DE REGISTRO NUEVO (nuevo-prestamo.html) === */
+/* ---------------------------------------------------------------- */
+
+/* Contenedor principal de 2 columnas (anteriormente .paneles) */
+.form-panels {
+    display: grid; /*usa un diseño de cuadriculas*/
+    grid-template-columns: 2fr 1fr; /*define dos columnas la primera ocupa el doble de ancho que la segunda*/
+    gap: 30px; /*espacio entre las columnas*/
+}
+
+/* Panel de Formulario principal (anteriormente .panel-productos) */
+.panel-form,
+.panel-side {
+    background: white; /*fondo blanco*/
+    border-radius: 12px; /*bordes redondeados*/
+    padding: 25px; /*espacio interno alrededor del contendor*/
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /*sombra suave*/
+    color: #1e293b; /* Color de texto oscuro para el contenido blanco */
+}
+
+.panel-form h3,
+.panel-side h3 {
+    color: #1e293b; /*color oscuro*/
+    margin-bottom: 5px; /*espacio debajo del titulo*/
+}
+
+.panel-form p,
+.panel-side p {
+    color: #64748b; /*color gris para el texto descriptivo*/
+    margin-bottom: 20px; /*espacio debajo del texto descriptivo*/
+}
+
+/* Estilos de inputs y select (tomado de .form-productos) */
+.form-group-grid .fila{
+    display: flex; /*coloca los elementos inputs en fila*/
+    gap: 15px; /*espacio entre los inputs*/
+    margin-bottom: 15px; /*espacio debajo de cada fila*/
+}
+
+.form-group-grid input,
+.form-group-grid select,
+.notes-section textarea { /* Adaptado de .form-productos y .registro-condicion */
+    flex: 1; /*cada campo ocupa el mismo espacio en el contendedor*/
+    padding: 10px 12px; /*espacio interno*/
+    border: 1px solid #cbd5e1; /*borde gris claro*/
+    border-radius: 8px; /*bordes redondeados*/
+    font-size: 0.95em; /*tamaño de fuente*/
+    outline: none; /*elimina el contorno azul predetermidado al enfocar el campo*/
+    transition: 0.2s; /*transicion suave*/
+    font-family: "poppins", sans-serif; /* Asegura la fuente */
+}
+
+.form-group-grid input:focus,
+.form-group-grid select:focus,
+.notes-section textarea:focus {
+    border-color: #3b82f6; /*cambia el color del borde al enfocar*/
+    box-shadow: 0 0 4px rgba(59, 130, 246, 0.3); /*brillo sombra azul suave*/
+}
+
+/* Botón de acción principal (Registrar) */
+.form-panels .btn-primary-form { /* Adaptado de .form-productos button */
+    width: 100%; /*ocupa todo el ancho del contenedor*/
+    background-color: #3b82f6; /* Fondo azul principal (igual que el .nav-link.active) */
+    color: white; /*texto blanco*/
+    font-weight: bold; /*texto en negrita*/
+    border: none; /*sin bordes*/
+    border-radius: 8px; /*bordes redondeados*/
+    padding: 12px; /*altura del boton*/
+    cursor: pointer; /*cursor tipo mano*/
+    transition: 0.3s; /*transicion suave*/
+    font-size: 1em;
+    margin-top: 10px;
+}
+
+.form-panels .btn-primary-form:hover {
+    background-color: #2563eb; /*azul mas oscuro*/
+}
+
+/* Sección de notas (anteriormente .registro-condicion) */
+.notes-section {
+    margin-top: 25px; /*espacio arriba del formulario anterior*/
+    border-top: 1px solid #e2e8f0; /*linea superior*/
+    padding-top: 20px; /*espacio interno arriba entre lalinea y el contenido*/
+}
+.notes-section h4 {
+    color: #4f46e5; /* Color índigo/morado oscuro (un color más alineado al tema) */
+    margin-bottom: 8px; /*espacio debajo del titulo*/
+}
+
+.notes-section p {
+    color: #64748b; /*color gris para el texto descriptivo*/
+    margin-bottom: 15px; /*espacio debajo del texto descriptivo*/
+}
+
+.notes-section textarea {
+    width: 100%; /*ocupa todo el ancho del contenedor*/
+    height: 90px; /*altura fija*/
+    resize: none; /*deshabilita el redimensionamiento manual del textear*/
+    margin-bottom: 15px; /*espacio debajo del textarea*/
+}
+
+/* Botón secundario/de notas */
+.notes-section .btn-secondary-form { /* Adaptado de .registro-condicion button */
+    width: 100%; /*ocupa todo el ancho del contenedor*/
+    background-color: #a855f7; /* Fondo morado (del .brand-icon) */
+    color: white; /*texto blanco*/
+    font-weight: bold; /*texto en negrita*/
+    border: none; /*sin bordes*/
+    border-radius: 8px; /*bordes redondeados*/
+    padding: 12px; /*altura del boton*/
+    cursor: pointer; /*cursor tipo mano*/
+    transition: 0.3s; /*transicion suave*/
+}
+
+.notes-section .btn-secondary-form:hover {
+    background-color: #9333ea; /* Fondo morado mas oscuro */
+}
+
+/* Panel lateral (anteriormente .panel-categorias) */
+.panel-side input{ /* Campo de búsqueda */
+    width: 100%; /*ocupa todo ell ancho del contenedor*/
+    padding: 10px; /*espacio interno*/
+    border: 1px solid #cbd5e1; /*borde gris claro*/
+    border-radius: 8px; /*bordes redondeados*/
+    margin-bottom: 10px; /*espacio debajo del input*/
+    font-family: "poppins", sans-serif;
+}
+.panel-side input:focus {
+    border-color: #3b82f6; 
+    box-shadow: 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+/* Botón lateral (Buscar Cliente) */
+.panel-side .btn-side-action{ /* Adaptado de .panel-categorias button */
+    width: 100%; /*ocupa todo el ancho del contenedor*/
+    background-color: #10b981; /* Fondo verde (del stat de Monto Total) */
+    color: white; /*texto blanco*/
+    font-weight: bold; /*texto en negrita*/
+    border: none; /*sin bordes*/
+    border-radius: 8px; /*bordes redondeados*/
+    padding: 10px; /*altura del boton*/
+    cursor: pointer; /*cursor tipo mano*/
+    transition: 0.3s; /*transicion suave*/
+    margin-bottom: 15px; /* Espacio para la lista */
+}
+
+.panel-side .btn-side-action:hover{
+    background-color: #059669;/*al pasar el mause se vuelve mas oscuro*/
+}
+
+.client-info-list { /* Adaptado de .lista-categorias */
+    list-style: none; /*quita los puntos de la lista*/
+    padding: 0; /*sin border internos*/
+    margin-top: 15px; /*espacio encima de la lista*/
+}
+
+.client-info-list li{
+    display: flex; /*alinea texto y enlace en la misma linea*/
+    justify-content: space-between; /*separa el texto y el enlace a los extremos */
+    align-items: center; /*centra verticalmente los elementos*/
+    background: #f1f5f9;/*fondo gris claro*/
+    padding: 10px 12px; /*espacio interno, un poco más grande*/
+    border-radius: 8px; /*bordes redondes*/
+    margin-bottom: 8px; /*espacio entre los elementos de la lista*/
+    color: #1e293b; /*texto oscuro*/
+    font-size: 0.95em;
+}
+
+.client-info-list .highlight-value { /* Valor resaltado para info importante */
+    color: #3b82f6; /* Color azul */
+    font-weight: bold; 
+}
+.client-info-list .danger-value { /* Valor negativo (Deuda) */
+    color: #ef4444; /* Color rojo */
+    font-weight: bold;
+}
+
+
+/*Pantallas pequeñas*/
+
+@media (max-width: 768px) {
+    body { 
+        flex-direction: column; /*coloca la barra lateral arriba y el contenido abajo*/
+    }
+
+    .sidebar{ /* barra-lateral */
+        width: 100%; /*barra lateral ocupa todo el ancho*/
+        border-radius: 0 ; /*sin bordes redondos*/
+        flex-direction: row; /*menu en la fila*/
+        justify-content: space-between; /*espacio entre elementos*/
+        align-items: center; /*centrar verticalmente*/
+    }
+
+    .nav { /* menu, ahora es .nav */
+        display: flex; /*coloca los elementos en fila*/
+        gap: 10px; /*espacio entre elementos*/
+        flex-grow: 0; /* Quita el flex-grow para no ocupar espacio innecesario */
+    }
+
+    .nav-link { /* li a, ahora es .nav-link */
+        margin: 0; /* sin margen vertical */
+        padding: 8px 12px;
+    }
+
+    .brand { /* logo, ahora es .brand */
+        font-size: 1em;
+        margin-bottom: 0;
+    }
+
+    .logout{
+        margin-top: 0; /*sin margen superior*/
+        padding: 8px 15px; /*reduce tamaño del boton*/
+    }
+
+    .header { /* encabezado, ahora es .header */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 15px 25px;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    /* Ajustes para la sección del formulario en móvil */
+    .form-panels {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        gap: 20px;
+    }
+
+    .form-group-grid .fila {
+        flex-direction: column; /* Inputs apilados verticalmente */
+        gap: 0;
+    }
+    .form-group-grid .fila input,
+    .form-group-grid .fila select {
+        margin-bottom: 10px; /* Espacio entre inputs apilados */
+    }
+}

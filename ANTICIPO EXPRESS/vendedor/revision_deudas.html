@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión de Deudas - VENDEDOR</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="nueva_venta.html" class="brand">
+            <div class="brand-icon">VE</div>
+            <span class="brand-text">VENDEDOR</span>
+        </a>
+
+        <nav class="nav">
+            <a href="nueva_venta.html" class="nav-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.333-2 3.333-2 4.667 0 1.333 2 1.333 6 0 8-1.334 2-3.334 2-4.667 0-1.333-2-1.333-6 0-8zM12 8V5m0 3v2m0 14c-6.627 0-12-5.373-12-12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12z"></path></svg>
+                <span>Nueva Venta / POS</span>
+            </a>
+            <a href="consulta_productos.html" class="nav-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m4 4v10m8-10v10"></path></svg>
+                <span>Consulta de Productos</span>
+            </a>
+            <a href="revision_deudas.html" class="nav-link active">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2-4h10a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zM9 18v-1M12 18v-1M15 18v-1"></path></svg>
+                <span>Revisión de Deudas</span>
+            </a>
+        </nav>
+
+        <button class="logout">Cerrar Sesión</button>
+    </aside>
+
+    <div class="main-container">
+        <header class="header">
+            <h1 id="page-title">Revisión de Deudas de Clientes</h1>
+            <div class="user">
+                <span>¡Hola, Vendedor!</span>
+                <div class="avatar">VE</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h2 class="module-title">Deudas Pendientes de Clientes</h2>
+            <div class="card">
+                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 15px;">Verifique los pagos pendientes del cliente antes de ofrecer una nueva venta a crédito.</p>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 25px; align-items: center;">
+                    <input type="text" placeholder="Buscar Cliente por nombre/ID..." class="form-input" style="max-width: 300px; margin-bottom: 0;">
+                    <button class="btn-primary" style="background-color: #9333ea; padding: 10px 20px;">
+                        Cargar Deudas
+                    </button>
+                </div>
+
+                <div class="card" style="border: 2px dashed #9ca3af; background-color: #f9fafb; padding: 25px;">
+                    <h3>Deudas de: Juan Pérez (ID: 101)</h3>
+
+                    <div style="margin-bottom: 20px; padding: 15px; background-color: #fee2e2; border: 1px solid #f87171; border-radius: 8px;">
+                        <p class="text-sm font-semibold text-red-dark" style="font-size: 0.8em; font-weight: 600; color: #b91c1c;">TOTAL ADEUDADO:</p>
+                        <p style="font-size: 2.2em; font-weight: 800; color: #b91c1c;">$ 800,000 COP</p>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto Fiado</th>
+                                    <th>Monto Inicial</th>
+                                    <th>Fecha Vencimiento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 500;">Mini Split A/C</td>
+                                    <td class="text-danger">$ 800,000 COP</td>
+                                    <td class="text-warning font-medium" style="color: #f97316; font-weight: 500;">20/09/2025 (Vencido)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p style="margin-top: 25px; font-size: 0.9em; font-weight: 600; color: #b91c1c;">🚨 RECOMENDACIÓN: Se debe saldar la deuda anterior antes de aprobar una nueva venta fiada.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
